@@ -66,7 +66,7 @@ export function calculateEducationPlan(input = {}) {
   const studyYears = positiveInteger(input.studyYears, "就學年數");
   const investmentAnnualRate = percent(
     input.investmentAnnualRate,
-    "名目年報酬率",
+    "投資工具報酬率（年）",
   );
   const existingFund = nonNegative(input.existingFund, "既有教育基金");
   const paymentsPerYear = positiveInteger(
@@ -167,7 +167,7 @@ export function calculateEducationPlan(input = {}) {
       `每期投入發生在${paymentTiming === "beginning" ? "期初" : "期末"}。`,
       paymentsPerYear === 1
         ? "每年複利一次。"
-        : `名目年報酬率平均分成每年 ${paymentsPerYear} 期計息。`,
+        : `投資工具報酬率（年）平均分成每年 ${paymentsPerYear} 期計息。`,
     ],
   };
 }

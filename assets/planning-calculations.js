@@ -70,7 +70,7 @@ export function calculateRetirementPlan(input = {}) {
 
   const nominalAnnualRate = percent(
     input.nominalAnnualRate,
-    "名目年報酬率",
+    "投資工具報酬率（年）",
   );
   const taxRate = percent(input.taxRate, "稅率", { maximum: 100 });
   const inflationRate = percent(input.inflationRate, "通膨率");
@@ -126,7 +126,7 @@ export function calculateRetirementPlan(input = {}) {
     exactFutureValue,
     exactPresentPurchasingPower,
     assumptions: [
-      "名目年報酬率、稅率與通膨率在整段期間固定。",
+      "投資工具報酬率（年）、稅率與通膨率在整段期間固定。",
       "所有投資報酬均以同一輸入稅率估算；實際稅負依商品與個案而異。",
       `每期投入發生在${paymentTiming === "beginning" ? "期初" : "期末"}。`,
       paymentsPerYear === 1

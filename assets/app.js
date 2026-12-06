@@ -692,7 +692,7 @@ const renderEducation = () => {
         ${numberInput('education.tuitionGrowthRate', '教育費年成長率', value.tuitionGrowthRate, { step: '0.01', unit: '%' })}
         ${numberInput('education.yearsUntilEnrollment', '距離入學年數', value.yearsUntilEnrollment, { step: '1', unit: '年' })}
         ${numberInput('education.studyYears', '就學年數', value.studyYears, { min: 1, step: '1', unit: '年' })}
-        ${numberInput('education.investmentAnnualRate', '準備資金名目年報酬率', value.investmentAnnualRate, { step: '0.01', unit: '%' })}
+        ${numberInput('education.investmentAnnualRate', '投資工具報酬率（年）', value.investmentAnnualRate, { step: '0.01', unit: '%' })}
         ${moneyInput('education.existingFund', '既有教育基金', value.existingFund)}
         ${selectInput('education.paymentsPerYear', '投入頻率', value.paymentsPerYear, frequencyOptions)}
         ${selectInput('education.paymentTiming', '投入時點', value.paymentTiming, [['beginning', '期初投入'], ['end', '期末投入']])}
@@ -783,14 +783,14 @@ const retirementResult = () => {
         { label: '折算今日購買力', value: money(result.presentPurchasingPower) },
         { label: '投入本金合計', value: money(result.contributions) },
         { label: '投資成長', value: money(result.investmentGrowth), tone: result.investmentGrowth < 0 ? 'negative' : 'positive' },
-        { label: '稅後名目年報酬率', value: `${formatNumber(result.afterTaxAnnualRate * 100, 3)}%` },
+        { label: '稅後投資工具報酬率（年）', value: `${formatNumber(result.afterTaxAnnualRate * 100, 3)}%` },
         { label: '稅後實質年報酬率', value: `${formatNumber(result.realAfterTaxRate * 100, 3)}%` },
       ])}
       <div class="formula-panel">
-        <p class="formula"><span>稅後報酬率</span>名目年報酬率 ×（1 − 稅率）＝ ${formatNumber(result.nominalAnnualRate * 100, 3)}% ×（1 − ${formatNumber(result.taxRate * 100, 2)}%）＝ ${formatNumber(result.afterTaxAnnualRate * 100, 3)}%</p>
+        <p class="formula"><span>稅後報酬率</span>投資工具報酬率（年）×（1 − 稅率）＝ ${formatNumber(result.nominalAnnualRate * 100, 3)}% ×（1 − ${formatNumber(result.taxRate * 100, 2)}%）＝ ${formatNumber(result.afterTaxAnnualRate * 100, 3)}%</p>
         <p class="formula"><span>定期投入終值</span>每期投入 × [((1＋每期稅後報酬率)^總期數 − 1) ÷ 每期稅後報酬率]${result.paymentTiming === 'beginning' ? ' ×（1＋每期稅後報酬率）' : ''}</p>
         <p class="substitution"><span>今日購買力</span>${money(result.futureValue)} ÷（1＋${formatNumber(result.inflationRate * 100, 2)}%）^${formatNumber(result.years)} 年 ＝ ${money(result.presentPurchasingPower)}</p>
-        <p class="substitution"><span>稅後實質報酬率</span>（1＋稅後名目報酬率）÷（1＋通膨率）− 1 ＝ ${formatNumber(result.realAfterTaxRate * 100, 3)}%</p>
+        <p class="substitution"><span>稅後實質報酬率</span>（1＋稅後投資工具報酬率）÷（1＋通膨率）− 1 ＝ ${formatNumber(result.realAfterTaxRate * 100, 3)}%</p>
       </div>
       <aside class="assumption-box"><strong>主要假設</strong><ul>${result.assumptions.map((item) => `<li>${htmlEscape(item)}</li>`).join('')}</ul></aside>`;
   } catch (error) {
@@ -810,7 +810,7 @@ const renderRetirement = () => {
         ${numberInput('retirement.years', '準備年數', value.years, { min: 0.01, step: '0.5', unit: '年' })}
         ${selectInput('retirement.paymentsPerYear', '投入頻率', value.paymentsPerYear, frequencyOptions)}
         ${selectInput('retirement.paymentTiming', '投入時點', value.paymentTiming, [['beginning', '期初投入'], ['end', '期末投入']])}
-        ${numberInput('retirement.nominalAnnualRate', '名目年報酬率', value.nominalAnnualRate, { step: '0.001', unit: '%' })}
+        ${numberInput('retirement.nominalAnnualRate', '投資工具報酬率（年）', value.nominalAnnualRate, { step: '0.001', unit: '%' })}
         ${numberInput('retirement.taxRate', '報酬適用稅率', value.taxRate, { step: '0.01', unit: '%', help: '依講義以同一稅率估算所有投資報酬；實際稅負依商品與個案而異。' })}
         ${numberInput('retirement.inflationRate', '預估年通膨率', value.inflationRate, { step: '0.01', unit: '%' })}
       </div>
@@ -1041,7 +1041,7 @@ const buildEducationReport = () => {
       { label: '教育費年成長率', value: `${formatNumber(source.tuitionGrowthRate, 2)}%` },
       { label: '距離入學年數', value: `${formatNumber(source.yearsUntilEnrollment, 1)} 年` },
       { label: '就學年數', value: `${formatNumber(source.studyYears)} 年` },
-      { label: '準備資金名目年報酬率', value: `${formatNumber(source.investmentAnnualRate, 2)}%` },
+      { label: '投資工具報酬率（年）', value: `${formatNumber(source.investmentAnnualRate, 2)}%` },
       { label: '既有教育基金', value: money(source.existingFund) },
       { label: '投入頻率', value: frequency },
       { label: '投入時點', value: result.paymentTiming === 'beginning' ? '期初' : '期末' },
@@ -1119,7 +1119,7 @@ const buildRetirementReport = () => {
       { label: '準備年數', value: `${formatNumber(source.years, 1)} 年` },
       { label: '投入頻率', value: frequency },
       { label: '投入時點', value: `${timing}投入` },
-      { label: '名目年報酬率', value: `${formatNumber(source.nominalAnnualRate, 3)}%` },
+      { label: '投資工具報酬率（年）', value: `${formatNumber(source.nominalAnnualRate, 3)}%` },
       { label: '報酬適用稅率', value: `${formatNumber(source.taxRate, 2)}%` },
       { label: '預估年通膨率', value: `${formatNumber(source.inflationRate, 2)}%` },
     ],
@@ -1129,8 +1129,8 @@ const buildRetirementReport = () => {
         { label: '折算今日購買力', value: money(result.presentPurchasingPower), note: `退休終值 ÷（1＋${formatNumber(result.inflationRate * 100, 2)}%）^${formatNumber(result.years)} 年` },
         { label: '投入本金合計', value: money(result.contributions), note: `既有資產＋每期投入 × ${result.periods} 期` },
         { label: '投資成長', value: money(result.investmentGrowth), note: '退休終值－投入本金合計' },
-        { label: '稅後名目年報酬率', value: `${formatNumber(result.afterTaxAnnualRate * 100, 3)}%`, note: '名目年報酬率 ×（1－稅率）' },
-        { label: '稅後實質年報酬率', value: `${formatNumber(result.realAfterTaxRate * 100, 3)}%`, note: '（1＋稅後名目報酬率）÷（1＋通膨率）－1' },
+        { label: '稅後投資工具報酬率（年）', value: `${formatNumber(result.afterTaxAnnualRate * 100, 3)}%`, note: '投資工具報酬率（年）×（1－稅率）' },
+        { label: '稅後實質年報酬率', value: `${formatNumber(result.realAfterTaxRate * 100, 3)}%`, note: '（1＋稅後投資工具報酬率）÷（1＋通膨率）－1' },
       ] },
     ],
     assumptions: result.assumptions,
